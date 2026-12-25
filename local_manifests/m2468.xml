@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Local manifest for Meizu 21 Note (m2468) on PixelOS 17.
+     Place in .repo/local_manifests/ after `repo init` of PixelOS-AOSP
+     android_manifest (branch seventeen-qpr2; fall back to seventeen if
+     seventeen-qpr2 lacks vendor/custom/config/common_full_phone.mk).
+     NOTE: device/meizu/m2468 is Adrian's adapted tree from this project
+     (device/meizu/m2468 in pixelos-m2468), NOT the upstream LineageOS tree.
+     Push it to a GitHub repo Adrian controls and point the remote below at it,
+     or copy it into the source tree manually before building. -->
+<manifest>
+  <remote name="m2468-dev" fetch="https://github.com/M2468-Dev" />
+  <remote name="themuppets" fetch="https://github.com/TheMuppets" />
+  <!-- TODO(Adrian): replace with the repo hosting the adapted device tree -->
+  <remote name="adrian" fetch="https://github.com/boxuanyang6-ux" />
+
+  <project name="android_device_meizu_m2468" path="device/meizu/m2468" remote="adrian" revision="pixelos-17" />
+  <project name="android_hardware_meizu" path="hardware/meizu" remote="m2468-dev" revision="lineage-24.0" />
+  <project name="android_kernel_meizu_sm8550" path="kernel/meizu/sm8550" remote="m2468-dev" revision="lineage-24.0" />
+  <project name="android_kernel_meizu_sm8550-modules" path="kernel/meizu/sm8550-modules" remote="m2468-dev" revision="lineage-24.0" />
+  <project name="android_kernel_meizu_sm8550-devicetrees" path="kernel/meizu/sm8550-devicetrees" remote="m2468-dev" revision="lineage-24.0" />
+  <project name="proprietary_vendor_meizu_m2468" path="vendor/meizu/m2468" remote="themuppets" revision="lineage-24.0" />
+</manifest>

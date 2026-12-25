@@ -1,0 +1,22 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Fingerprint
+/dev/jiiov_fp 0660 system system
+
+# Sensors
+/sys/devices/platform/main_touch.0 gesture/fod_en 0660 system system
+/sys/devices/platform/main_touch.0 gesture/double_en 0660 system system
+/sys/devices/platform/main_touch.0 gesture/single_en 0660 system system
+
+# RGB notification light
+/dev/aw2016_led 0660 system system
+/sys/class/leds/rgb_led sync_brightness 0220 system system
+
+# NFC
+/dev/tms_nfc 0660 nfc nfc
+
+# USB
+/sys/devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,ucsi/typec/port0 data_role 0660 system system

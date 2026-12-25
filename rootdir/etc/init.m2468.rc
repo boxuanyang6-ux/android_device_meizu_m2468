@@ -1,0 +1,33 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Enable WLAN and PCSS recovery.
+on post-fs-data
+    write /sys/kernel/cnss/recovery 3
+
+on charger
+    write /sys/kernel/cnss/recovery 3
+
+# Fingerprint
+on boot
+    chown system system /sys/kernel/display_drivers/hbm
+    chown system system /sys/kernel/display_drivers/fp_result
+
+# SyncLight
+on boot
+    chown system system /sys/kernel/display_drivers/fullaod_enable
+    chown system system /sys/kernel/display_drivers/star_brightness
+    chown system system /sys/kernel/display_drivers/synclights_enable
+
+# Lineage Health
+on boot
+    wait /sys/class/qcom-battery/charging_enabled
+    chown system system /sys/class/qcom-battery/charging_enabled
+    chmod 0660 /sys/class/qcom-battery/charging_enabled
+
+# Apply the selected mode after persistent properties have been restored.
+on property:sys.boot_completed=1 && property:vendor.all.modules.ready=1 && property:persist.sys.meizu.aod_light_mode=*
+    wait /sys/kernel/display_drivers/aod_light_mode
+    write /sys/kernel/display_drivers/aod_light_mode ${persist.sys.meizu.aod_light_mode:-0}
